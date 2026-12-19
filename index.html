@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0f">
+<title>Assinar IpTV+</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="top"><span class="logo">IpTV+</span><h1>Ative sua assinatura</h1></header>
+  <div id="notice" class="notice" hidden></div>
+
+  <!-- 1. Aparelho -->
+  <section id="s-device">
+    <h2>Seu aparelho</h2>
+    <p class="muted">Código mostrado na tela da TV.</p>
+    <div class="row"><input id="code" class="input" placeholder="TVP-123456" autocomplete="off" autocapitalize="characters" maxlength="12"><button id="check" class="btn small">Buscar</button></div>
+    <div id="device-status" class="pill" hidden></div>
+    <p id="device-error" class="error" hidden></p>
+  </section>
+
+  <!-- 2. Planos -->
+  <section id="s-plans" hidden>
+    <h2>Escolha o plano</h2>
+    <div id="plans" class="plans"></div>
+    <ul class="perks"><li>TV ao vivo, filmes e séries</li><li>Busca global e favoritos</li><li>Libera na hora após o Pix</li></ul>
+    <button id="pay" class="btn">Gerar Pix</button>
+    <button id="card" class="link">Prefere cartão? Pagar pelo Mercado Pago</button>
+    <p id="pay-error" class="error" hidden></p>
+  </section>
+
+  <!-- 3. Pix -->
+  <section id="s-pix" hidden>
+    <h2>Pague com Pix</h2>
+    <p class="muted">Abra o app do seu banco e escaneie o QR Code ou use o Pix Copia e Cola.</p>
+    <div class="qr"><img id="qr" alt="QR Code Pix"></div>
+    <textarea id="pix-code" class="input" readonly rows="3"></textarea>
+    <button id="copy" class="btn">Copiar código Pix</button>
+    <p class="timer">Expira em <b id="timer">30:00</b></p>
+    <p class="waiting"><span class="spin"></span>Aguardando pagamento…</p>
+    <button id="back" class="link">Escolher outro plano</button>
+  </section>
+
+  <!-- 4. Sucesso -->
+  <section id="s-done" hidden class="done">
+    <div class="check">✓</div>
+    <h2>Assinatura confirmada!</h2>
+    <p class="muted">Válida até <b id="until"></b>.</p>
+    <p class="muted">Sua TV libera sozinha em instantes. Não precisa apertar nada.</p>
+  </section>
+
+  <a id="support" class="support" hidden target="_blank" rel="noopener">Falar com o suporte no WhatsApp</a>
+</main>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
